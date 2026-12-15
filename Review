@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सद्गुरु स्पेशल चाय एवं नाश्ता - AI Review</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #0f0f0f; color: #f5f5f5; display: flex; justify-content: center; padding: 16px; }
+  .card { width: 100%; max-width: 420px; background: #181818; border: 1.5px solid #d4af37; border-radius: 18px; padding: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
+  .brand { text-align: center; color: #f4c430; font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+  .stars { text-align: center; font-size: 24px; color: #f4c430; margin: 6px 0; }
+  .sub { text-align: center; font-size: 13px; color: #bdbdbd; margin-bottom: 16px; }
+  .label { font-size: 14px; font-weight: 700; color: #f4c430; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .label span { font-size: 12px; color: #9e9e9e; font-weight: 400; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chip { background: #242424; border: 1px solid #3a3a3a; color: #eee; padding: 8px 13px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: 0.2s; }
+  .chip.active { background: #f4c430; color: #111; border-color: #f4c430; font-weight: 700; }
+  .langs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .lang { flex: 1; text-align: center; padding: 8px; border-radius: 10px; background: #242424; border: 1px solid #3a3a3a; color: #ddd; font-size: 13px; cursor: pointer; }
+  .lang.active { border-color: #f4c430; color: #f4c430; font-weight: 700; }
+  textarea { width: 100%; height: 115px; background: #111; border: 1px solid #3a3a3a; border-radius: 12px; color: #fff; padding: 12px; font-size: 14px; line-height: 1.45; resize: none; margin-bottom: 14px; }
+  .actions { display: flex; gap: 10px; }
+  .btn-new { flex: 1; background: #242424; border: 1px solid #f4c430; color: #f4c430; border-radius: 12px; padding: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .btn-copy { flex: 1.4; background: #f4c430; border: none; color: #111; border-radius: 12px; padding: 12px; font-weight: 800; font-size: 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">सद्गुरु स्पेशल चाय एवं नाश्ता</div>
+  <div class="stars">★★★★★</div>
+  <div class="sub">अपना अनुभव चुनें — AI अपने आप शानदार रिव्यू लिख देगा</div>
+
+  <div class="label">1. क्या-क्या पसंद आया? <span>(1 या अधिक चुनें)</span></div>
+  <div class="chips" id="chips">
+    <div class="chip active" data-key="chai">☕ कड़क कुल्हड़ चाय</div>
+    <div class="chip" data-key="cutlet">🥔 पनीर कटलेट</div>
+    <div class="chip" data-key="pakoda">🧀 पनीर पकोड़ा</div>
+    <div class="chip" data-key="bread">🍞 ब्रेड मक्खन</div>
+    <div class="chip" data-key="samosa">🥟 समोसा / नाश्ता</div>
+    <div class="chip" data-key="stop">🛣️ सफर का बेस्ट स्टॉप</div>
+    <div class="chip" data-key="clean">✨ सफाई और व्यवहार</div>
+    <div class="chip" data-key="price">💰 सही दाम और क्वालिटी</div>
+  </div>
+
+  <div class="label">2. भाषा चुनें (Language):</div>
+  <div class="langs">
+    <div class="lang active" data-lang="hinglish">Hinglish</div>
+    <div class="lang" data-lang="english">English</div>
+    <div class="lang" data-lang="hindi">हिंदी</div>
+  </div>
+
+  <textarea id="reviewBox" readonly></textarea>
+
+  <div class="actions">
+    <button class="btn-new" onclick="generateReview()">🔄 नया रिव्यू</button>
+    <button class="btn-copy" onclick="copyAndGo()">Copy करें & Google पर पोस्ट</button>
+  </div>
+</div>
+
+<script>
+  // यहाँ अपना Google Review लिंक डालें:
+  const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview";
+
+  const phrases = {
+    hinglish: {
+      intro: ["Sadguru Special Chai & Nashta par rukna ekdum shandar anubhav raha!", "Ghazipur Road par Swarved Mahamandir ke paas yeh jagah chai-nashte ke liye best hai.", "Yahan ka swad aur service dono dil khush kar dete hain."],
+      items: {
+        chai: "Kadak kulhad chai ki khushbu aur swad lajawab hai.",
+        cutlet: "Garama-garam paneer cutlet bahut hi crispy aur tasty tha.",
+        pakoda: "Paneer pakoda ekdum fresh aur swadisht tha.",
+        bread: "Fresh bread makkhan aur chai ka combination kamaal ka hai.",
+        samosa: "Samosa aur nashta bilkul ghar jaisa fresh aur swadisht hai.",
+        stop: "Highway safar ke dauran refreshment ke liye sabse behtareen stop hai.",
+        clean: "Dukaan ki safai aur staff ka vyavahar bahut hi apnapan bhara hai.",
+        price: "Pocket-friendly daam mein zabardast quality milti hai."
+      },
+      outro: ["Zaroor visit karein! 5/5 stars.", "Agli baar phir zaroor rukenge!", "Highly recommended!"]
+    },
+    english: {
+      intro: ["Stopping at Sadguru Special Chai & Nashta was a wonderful experience!", "One of the best highway tea and snack spots near Swarved Mahamandir, Varanasi.", "Loved the authentic taste and warm hospitality here."],
+      items: {
+        chai: "The kadak kulhad chai is rich, aromatic, and refreshing.",
+        cutlet: "Crispy and delicious paneer cutlets served piping hot.",
+        pakoda: "Freshly fried paneer pakodas tasted amazing.",
+        bread: "Classic bread butter with kulhad chai is a must-try.",
+        samosa: "Fresh, hot samosas and snacks made our break worthwhile.",
+        stop: "A perfect refreshment stop during a long highway drive.",
+        clean: "Very hygienic place with polite and welcoming staff.",
+        price: "Great food quality at very reasonable prices."
+      },
+      outro: ["Definitely coming back again! 5 stars.", "Highly recommended for travelers and locals!", "Must visit!"]
+    },
+    hindi: {
+      intro: ["सद्गुरु स्पेशल चाय एवं नाश्ता पर रुकना बहुत ही शानदार अनुभव रहा!", "वाराणसी में स्वरवेद महामंदिर के पास चाय-नाश्ते के लिए यह सबसे बेहतरीन जगह है।", "यहाँ का स्वाद और मेहमाननवाज़ी दोनों दिल खुश कर देते हैं।"],
+      items: {
+        chai: "कड़क कुल्हड़ चाय की खुशबू और स्वाद लाजवाब है।",
+        cutlet: "गरमा-गरम पनीर कटलेट बहुत ही कुरकुरा और स्वादिष्ट था।",
+        pakoda: "ताज़ा पनीर पकोड़ा खाकर मज़ा आ गया।",
+        bread: "ताज़ा ब्रेड मक्खन और कुल्हड़ चाय की जोड़ी कमाल की है।",
+        samosa: "समोसा और नाश्ता बिल्कुल ताज़ा और घर जैसा शुद्ध है।",
+        stop: "सफर के दौरान रुककर तरोताज़ा होने के लिए सबसे बढ़िया जगह है।",
+        clean: "यहाँ की साफ-सफाई और व्यवहार बहुत ही सराहनीय है।",
+        price: "बिल्कुल सही दाम में बेहतरीन क्वालिटी मिलती है।"
+      },
+      outro: ["एक बार ज़रूर पधारें! 5 स्टार।", "अगली बार फिर ज़रूर रुकेंगे!", "सभी को ज़रूर आना चाहिए!"]
+    }
+  };
+
+  let currentLang = "hinglish";
+
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      chip.classList.toggle("active");
+      if (!document.querySelector(".chip.active")) chip.classList.add("active");
+      generateReview();
+    });
+  });
+
+  document.querySelectorAll(".lang").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".lang").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentLang = btn.dataset.lang;
+      generateReview();
+    });
+  });
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function generateReview() {
+    const data = phrases[currentLang];
+    const selected = Array.from(document.querySelectorAll(".chip.active")).map(c => data.items[c.dataset.key]);
+    document.getElementById("reviewBox").value = `${pick(data.intro)} ${selected.join(" ")} ${pick(data.outro)}`;
+  }
+
+  function copyAndGo() {
+    const box = document.getElementById("reviewBox");
+    box.select();
+    navigator.clipboard.writeText(box.value);
+    alert("रिव्यू कॉपी हो गया है! अब Google पर पेस्ट करके 5-स्टार दें।");
+    window.open(GOOGLE_REVIEW_URL, "_blank");
+  }
+
+  generateReview();
+</script>
+</body>
+</html>
